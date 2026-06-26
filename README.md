@@ -2,13 +2,13 @@
 
 ## Project Overview
 
-The Student Attendance Management System is a Java desktop application developed for managing student attendance in an educational institution. The system allows administrators to manage courses, subjects, students, lecturers, and class schedules. Lecturers can mark student attendance for class sessions, and users can view attendance reports using different filters.
+Student Attendance Management System is a Java desktop application developed for Object-Oriented Programming coursework. The system helps an educational institution manage courses, subjects, students, lecturers, class schedules, attendance marking, and attendance reports.
 
-This project was developed using object-oriented programming principles and a layered architecture.
+The project uses object-oriented programming concepts and a layered architecture.
 
-## Main Features
+## Features
 
-* User login with role-based access control
+* Login with role-based access
 * Admin dashboard
 * Lecturer dashboard
 * Course management
@@ -16,27 +16,6 @@ This project was developed using object-oriented programming principles and a la
 * Student management
 * Lecturer management
 * Class scheduling
-* Attendance marking
-* Attendance reports
-
-## User Roles
-
-### Admin
-
-The admin has access to:
-
-* Course management
-* Subject management
-* Student management
-* Lecturer management
-* Class scheduling
-* Attendance reports
-
-### Lecturer
-
-The lecturer has access to:
-
-* Class viewing
 * Attendance marking
 * Attendance reports
 
@@ -58,156 +37,70 @@ Database name:
 sams_db
 ```
 
-The database contains the following main tables:
+Run the provided SQL script in MySQL Workbench before running the application.
 
-* users
-* courses
-* subjects
-* students
-* lecturers
-* lecturer_subjects
-* class_sessions
-* attendance
-
-## Setup Instructions
-
-### 1. Import the Database
-
-Open MySQL Workbench and run the SQL script file:
-
-```text
-sams_database.sql
-```
-
-This will create the `sams_db` database, required tables, and sample data.
-
-### 2. Open the Project
-
-Open the project in NetBeans.
-
-### 3. Check Database Connection
-
-Open:
-
-```text
-DatabaseConfig.java
-```
-
-Check that the MySQL username and password are correct:
+Database connection settings:
 
 ```java
-private static final String URL = "jdbc:mysql://localhost:3306/sams_db";
-private static final String USERNAME = "root";
-private static final String PASSWORD = "";
+URL: jdbc:mysql://localhost:3306/sams_db
+Username: root
+Password: 123123
 ```
 
-If your MySQL root account has a password, update the password value.
+## How to Run
 
-### 4. Run the Project
-
-Right-click the project and select:
-
-```text
-Run Maven → Other Goals
-```
-
-Enter:
+1. Open MySQL Workbench.
+2. Run the `sams_database.sql` file.
+3. Open the project in NetBeans.
+4. Check `DatabaseConfig.java` and confirm the database password is `123123`.
+5. Right-click the project.
+6. Select `Run Maven → Other Goals`.
+7. Type:
 
 ```text
 javafx:run
 ```
 
-Then click Run.
+8. Click Run.
 
 ## Default Login Credentials
 
-### Admin Login
+### Admin
 
 ```text
 Username: admin
 Password: admin123
 ```
 
-### Lecturer Login
+### Lecturer
 
 ```text
 Username: lecturer1
 Password: lecturer123
 ```
 
-## Project Architecture
+## Project Structure
 
-The project follows a layered architecture.
+```text
+model    - Entity classes
+dao      - Database access classes
+service  - Business logic classes
+ui       - JavaFX user interface classes
+```
 
-### Model Layer
+## Main Classes
 
-Contains entity classes such as:
+* `LoginApp`
+* `AdminDashboard`
+* `LecturerDashboard`
+* `CourseManagementView`
+* `SubjectManagementView`
+* `StudentManagementView`
+* `LecturerManagementView`
+* `ClassSchedulingView`
+* `AttendanceMarkingView`
+* `AttendanceReportsView`
 
-* User
-* Course
-* Subject
-* Student
-* Lecturer
-* ClassSession
-* Attendance
+## Author
 
-### DAO Layer
-
-Handles database operations using JDBC.
-
-Examples:
-
-* UserDAO
-* CourseDAO
-* StudentDAO
-* LecturerDAO
-* SubjectDAO
-* ClassSessionDAO
-* AttendanceDAO
-
-### Service Layer
-
-Handles business logic and validation.
-
-Examples:
-
-* AuthService
-* CourseService
-* StudentService
-* LecturerService
-* SubjectService
-* ClassSessionService
-* AttendanceService
-
-### UI Layer
-
-Contains JavaFX user interface classes.
-
-Examples:
-
-* LoginApp
-* AdminDashboard
-* LecturerDashboard
-* CourseManagementView
-* StudentManagementView
-* LecturerManagementView
-* SubjectManagementView
-* ClassSchedulingView
-* AttendanceMarkingView
-* AttendanceReportsView
-
-## Screenshots
-
-Add screenshots of the following screens before final submission:
-
-* Login screen
-* Admin dashboard
-* Course management
-* Student management
-* Attendance marking
-* Attendance reports
-
-## Notes
-
-This project was developed for Object-Oriented Programming coursework. External tools and references used during development should be acknowledged according to the coursework guidelines.
-
+Venuka Silva
